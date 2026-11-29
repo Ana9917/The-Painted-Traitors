@@ -1,6 +1,7 @@
 import os
 import json
 import time
+import sys
 import questionary
 from questionary import Choice
 import pygame
@@ -9,6 +10,10 @@ from rich.panel import Panel
 from rich.align import Align
 
 console = Console()
+
+def resource_path(relative_path):
+    base_path = getattr(sys, '_MEIPASS', os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base_path, relative_path)
 
 ambition = 0  # character traits and influence on game
 caution = 0
@@ -86,7 +91,7 @@ def switch_music(track, volume=0.2, fade_ms=1000):
         return
     if pygame.mixer.music.get_busy():
         pygame.mixer.music.fadeout(fade_ms)
-    pygame.mixer.music.load(track)
+    pygame.mixer.music.load(resource_path(track))
     pygame.mixer.music.set_volume(volume)
     pygame.mixer.music.play(-1)
     current_track = track
