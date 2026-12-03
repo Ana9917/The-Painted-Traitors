@@ -340,7 +340,7 @@ elif answer == "confident":
 
 time.sleep(0.7)
 clear()
-switch_music("Lucia.mp3")
+switch_music("Lucia.mp3", volume=0.5)
 console.print("[bold]Scene III - Two Rooms Near Santa Croce[/bold]")
 narration("The rooms Tommaso shares with his sister are modest, two chairs, a table, and a narrow bed.")
 narration("Lucia sits by the window, mending a sleeve.")
@@ -411,9 +411,9 @@ time.sleep(0.7)
 narration("Tommaso looks towards the unfinished panel.")
 dialogue("TOMMASO", "Two days then.")
 console.print("[bold]End of Chapter I[/bold]")
-time.sleep(0.3)
-clear()
 time.sleep(0.7)
+clear()
+time.sleep(0.3)
 switch_music("Beatrice.mp3")
 console.print("[bold]Chapter II - The Drawing[/bold]")
 console.print("Florence 14 April 1478")
@@ -617,9 +617,9 @@ elif answer == "aggressive":
     gabriele_trust -= 1
 
 console.print("[bold]End of Chapter II[/bold]")
-time.sleep(0.3)
-clear()
 time.sleep(0.7)
+clear()
+time.sleep(0.3)
 console.print("[bold]Chapter III - The Household[/bold]")
 console.print("Florence 17 April 1478")
 console.print("[bold]Scene I - The Loggia[/bold]")
@@ -722,7 +722,7 @@ elif answer == "don't take it":
     memory_note("Gabriele")
 time.sleep(0.7)
 clear()
-switch_music("Lucia.mp3")
+switch_music("Lucia.mp3", volume=0.5)
 console.print("[bold]Scene II - Secrets[/bold]")
 narration("The streets had begun to empty by the time Tommaso reached home.")
 dialogue("LUCIA", "You're late.")
@@ -853,7 +853,7 @@ answer = show_choice(
     ]
 )
 if answer == "protective":
-    dialogue("BEATRICE", "So they do. Loyalty to a friend is an admirable thing, Tommaso—so long as it does not make you blind.")
+    dialogue("BEATRICE", "So they do. Loyalty to a friend is an admirable thing, Tommaso, so long as it does not make you blind.")
     caution += 1
     beatrice_interest -= 1
 elif answer == "confess":
@@ -917,9 +917,9 @@ elif andrea_trust <= 2:
 console.print()
 narration("Outside, the streets are already busy with vendors selling olive branches for tomorrow's Palm Sunday procession. In a week, it will be Easter.")
 console.print("[bold]End of Chapter III[/bold]")
-time.sleep(0.3)
-clear()
 time.sleep(0.7)
+clear()
+time.sleep(0.3)
 console.print("[bold]Chapter IV - The Holy Week[/bold]")
 console.print("Florence 22 April 1478")
 console.print("[bold]Scene I - The Piazza[/bold]")
@@ -941,7 +941,7 @@ answer = show_choice(
             value="political"
         ),
         Choice(
-            title="Keep to your errand—the quarrels of great houses are no concern of an apprentice.",
+            title="Keep to your errand, the quarrels of great houses are no concern of an apprentice.",
             value="practical"
         ),
         Choice(
@@ -1022,7 +1022,7 @@ elif answer == "observe":
     caution += 1
 time.sleep(0.7)
 clear()
-switch_music("Lucia.mp3")
+switch_music("Lucia.mp3", volume=0.5)
 console.print("[bold]Scene III - Good Friday[/bold]")
 narration("Good Friday, not a single church bell rings across Florence, and the shutters of the workshops remain closed.")
 narration("Lucia damp from the street, setting her sewing basket down harder than usual.")
@@ -1161,9 +1161,9 @@ elif answer == "warn_beatrice":
     beatrice_interest += 1
 
 console.print("[bold]End of Chapter IV[/bold]")
-time.sleep(0.3)
-clear()
 time.sleep(0.7)
+clear()
+time.sleep(0.3)
 switch_music("The Workshop.mp3")
 console.print("[bold]Chapter V - The Painted Traitors[/bold]")
 console.print("Florence 26 April 1478")
@@ -1194,6 +1194,7 @@ else:
 narration("At the high altar, the priest lifts the Host. The cathedral bell rings out one, twice.")
 time.sleep(1.5)
 dialogue("VOICE", "Take that, traitor!")
+switch_music("Murder.mp3", volume=0.3)
 narration("Giuliano de' Medici staggers backward beside the choir rail as blades strike him.")
 dialogue("ANDREA", "Tommaso! Stay close to the pillar!")
 
@@ -1262,6 +1263,7 @@ if final_choice == "stay_andrea":
     narration("The streets beyond the piazza are already filling with men carrying weapons.")
     narration("Andrea and Tommaso do not stop until they reach the workshop.")
     console.print("Inside the workshop")
+    switch_music("The Workshop.mp3")
     if andrea_confided == True:
         andrea_trust += 1
         dialogue("ANDREA", "He was standing beside the choir when the blades came out.")
@@ -1326,6 +1328,7 @@ elif final_choice == "save_gabriele":
     dialogue("GABRIELE", "Know? I drew a church. I needed the money.")
     dialogue("TOMMASO", "We cannot stay in the street. Come on.")
     console.print("Inside the workshop")
+    switch_music("The Workshop.mp3")
     if warned_person == "gabriele":
         dialogue("TOMMASO", "I went to your lodgings last night to warn you away from the cathedral.")
         dialogue("GABRIELE", "My landlady said nothing. I came back at dawn and went straight to Mass.")
@@ -1382,7 +1385,7 @@ elif final_choice == "save_gabriele":
     ending = "loyal_friend"
 
 elif final_choice == "save_lucia":
-    switch_music("Lucia.mp3")
+    switch_music("Lucia.mp3", volume=0.5)
     narration("Tommaso turns from the pillar and forces his way out through the western doors before the crowd can block the steps.")
     narration("He runs toward the Pazzi household where Lucia works.")
     if warned_person == "lucia":
@@ -1479,10 +1482,10 @@ else:
 
 
 if ending == "her_own_master":
-    switch_music("Lucia.mp3")
+    switch_music("Lucia.mp3", volume=0.5)
     narration("Lucia had found a new place sewing linens for a wool merchant's household near Orsanmichele.")
 elif lucia_trust >= 3 or warned_person == "lucia":
-    switch_music("Lucia.mp3")
+    switch_music("Lucia.mp3", volume=0.5)
     narration("Because she kept to the kitchens, Lucia slipped out of the Pazzi house before the crowd broke the courtyard gate.")
     narration("She has taken sewing work near Santa Croce.")
 elif lucia_listening == True:
